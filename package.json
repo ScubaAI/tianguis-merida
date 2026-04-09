@@ -1,0 +1,77 @@
+{
+  "name": "tianguis-bitcoin-merida",
+  "version": "1.0.0",
+  "description": "Tianguis Bitcoin Mérida - Marketplace soberano construido sobre Nostr (NIP-99) y Lightning Network para la economía circular de Mérida, Yucatán",
+  "private": true,
+  "workspaces": [
+    "frontend/shopstr-fork",
+    "payments/*",
+    "curation/*",
+    "extras/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter shopstr-fork dev",
+    "build": "pnpm --filter shopstr-fork build",
+    "start": "pnpm --filter shopstr-fork start",
+    "lint": "pnpm --filter shopstr-fork lint",
+    "type-check": "pnpm --filter shopstr-fork type-check",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:build": "docker compose build --no-cache",
+    "docker:restart": "docker compose restart",
+    "deploy": "./scripts/deploy-contabo.sh",
+    "setup": "./core/scripts/setup.sh",
+    "monitor": "./core/scripts/monitor.sh",
+    "backup": "./core/scripts/backup.sh",
+    "health-check": "./core/scripts/health-check.sh",
+    "prepare": "husky install"
+  },
+  "keywords": [
+    "nostr",
+    "bitcoin",
+    "lightning",
+    "nwc",
+    "nip-99",
+    "marketplace",
+    "merida",
+    "yucatan",
+    "economia-circular",
+    "bitcoin-beach",
+    "soberania"
+  ],
+  "author": "Tianguis Bitcoin Mérida Community",
+  "contributors": [
+    {
+      "name": "Tu Nombre / Handle",
+      "url": "https://primal.net/tu-npub"
+    }
+  ],
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tianguis-bitcoin-merida/tianguis-bitcoin-merida.git"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "ts-node": "^10.9.2",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.3.0",
+    "eslint": "^9.0.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,json,md}": "prettier --write"
+  },
+  "pnpm": {
+    "patchedDependencies": {},
+    "peerDependencyRules": {
+      "ignoreMissing": []
+    }
+  }
+}

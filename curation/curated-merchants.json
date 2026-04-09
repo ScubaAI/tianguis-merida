@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-01T00:00:00.000Z",
+  "description": "Lista curada de merchants verificados en Tianguis Bitcoin Mérida",
+  "merchants": [
+    {
+      "npub": "npub1abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567",
+      "name": "Ejemplo Merchant",
+      "description": "Merchant de ejemplo para el marketplace",
+      "location": "Mérida Centro",
+      "categories": ["comida", "antojitos"],
+      "addedAt": "2024-01-01T00:00:00.000Z",
+      "verified": true,
+      "active": true
+    }
+  ]
+}

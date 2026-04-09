@@ -1,0 +1,137 @@
+# Caddy Configuration for Tianguis Bitcoin Mérida
+
+{
+    email {$ACME_EMAIL}
+}
+
+# Main domain
+{$DOMAIN} {
+    # Frontend (Next.js)
+    reverse_proxy frontend:3000
+    
+    # Enable compression
+    encode gzip
+    
+    # Security headers
+    header {
+        # Enable HSTS
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        
+        # Prevent clickjacking
+        X-Frame-Options "SAMEORIGIN"
+        
+        # Prevent MIME type sniffing
+        X-Content-Type-Options "nosniff"
+        
+        # Enable XSS protection
+        X-XSS-Protection "1; mode=block"
+        
+        # Referrer policy
+        Referrer-Policy "strict-origin-when-cross-origin"
+        
+        # Permissions policy
+        Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+        
+        # Remove server header
+        -Server
+    }
+    
+    # Logging
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 10mb
+            roll_keep 10
+        }
+        format json
+    }
+}
+
+# Relay WebSocket
+relay.{$DOMAIN} {
+    reverse_proxy relay:8080
+    
+    # WebSocket support
+    header {
+        Upgrade "websocket"
+        Connection "Upgrade"
+    }
+    
+    # Logging
+    log {
+        output file /var/log/caddy/relay.log {
+            roll_size 10mb
+            roll_keep 10
+        }
+    }
+}
+
+# LNbits
+lnbits.{$DOMAIN} {
+    reverse_proxy lnbits:5000
+    
+    # Enable compression
+    encode gzip
+    
+    # Security headers
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        X-XSS-Protection "1; mode=block"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+    
+    # Logging
+    log {
+        output file /var/log/caddy/lnbits.log {
+            roll_size 10mb
+            roll_keep 10
+        }
+    }
+}
+
+# API endpoint
+api.{$DOMAIN} {
+    reverse_proxy frontend:3000
+    
+    # CORS headers
+    header {
+        Access-Control-Allow-Origin "*"
+        Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+        Access-Control-Allow-Headers "Content-Type, Authorization"
+        Access-Control-Max-Age "3600"
+        -Server
+    }
+    
+    # Handle preflight requests
+    @options {
+        method OPTIONS
+    }
+    respond @options 204
+    
+    # Logging
+    log {
+        output file /var/log/caddy/api.log {
+            roll_size 10mb
+            roll_keep 10
+        }
+    }
+}
+
+# Metrics endpoint (internal only)
+metrics.{$DOMAIN} {
+    # Restrict to internal networks
+    @denied not remote_ip 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+    respond @denied 403
+    
+    reverse_proxy relay:9090
+    
+    # Logging
+    log {
+        output file /var/log/caddy/metrics.log {
+            roll_size 10mb
+            roll_keep 10
+        }
+    }
+}

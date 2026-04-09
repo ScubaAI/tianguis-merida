@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # NOSTR RELAY (strfry)
+  # ============================================
+  relay:
+    build:
+      context: ./relay
+      dockerfile: Dockerfile
+    container_name: tianguis-relay
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - relay-data:/var/lib/relay
+      - ./relay/config.toml:/etc/relay/config.toml:ro
+    environment:
+      - RELAY_NAME=${RELAY_NAME}
+      - RELAY_DESCRIPTION=${RELAY_DESCRIPTION}
+    networks:
+      - tianguis-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================
+  # LNBITS
+  # ============================================
+  lnbits:
+    build:
+      context: ./lnbits
+      dockerfile: Dockerfile
+    container_name: tianguis-lnbits
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - lnbits-data:/app/data
+      - ./lnbits/config/lnbits.env:/app/.env:ro
+    environment:
+      - LNBITS_ADMIN_KEY=${LNBITS_ADMIN_KEY}
+      - LNBITS_INVOICE_KEY=${LNBITS_INVOICE_KEY}
+    networks:
+      - tianguis-network
+    depends_on:
+      - db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ============================================
+  # DATABASE
+  # ============================================
+  db:
+    image: postgres:15-alpine
+    container_name: tianguis-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - tianguis-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # PROXY (CADDY)
+  # ============================================
+  proxy:
+    build:
+      context: ./proxy
+      dockerfile: Dockerfile
+    container_name: tianguis-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    environment:
+      - DOMAIN=${DOMAIN}
+      - ACME_EMAIL=${ACME_EMAIL}
+    networks:
+      - tianguis-network
+    depends_on:
+      - relay
+      - lnbits
+
+volumes:
+  relay-data:
+  lnbits-data:
+  postgres-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  tianguis-network:
+    driver: bridge

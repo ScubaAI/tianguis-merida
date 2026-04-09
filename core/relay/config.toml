@@ -1,0 +1,128 @@
+# Nostr Relay Configuration for Tianguis Bitcoin Mérida
+# Using strfry relay
+
+[info]
+relay_url = "wss://tianguis-bitcoin-merida.com"
+name = "Tianguis Bitcoin Mérida"
+description = "Relay Nostr para el Tianguis Bitcoin de Mérida, Yucatán"
+contact = "npub1..."
+pubkey = "your_relay_pubkey_here"
+
+[db]
+# Path to the LMDB database directory
+dir = "/var/lib/relay/db"
+
+# Maximum database size in bytes (default: 100GB)
+max_size = 107374182400
+
+[events]
+# Maximum event size in bytes (default: 65536)
+max_event_size = 65536
+
+# Maximum number of tags per event
+max_num_tags = 2000
+
+# Maximum content length
+max_content_length = 65536
+
+# Event retention period in seconds (0 = forever)
+event_retention_period = 0
+
+# Reject events older than this many seconds
+reject_events_older_than_seconds = 94608000  # 3 years
+
+# Reject events with timestamps too far in the future (seconds)
+reject_events_future_seconds = 3600  # 1 hour
+
+[relay]
+# Maximum number of concurrent connections
+max_connections = 1000
+
+# Maximum number of subscriptions per connection
+max_subscriptions = 20
+
+# Maximum number of filters per subscription
+max_filters = 10
+
+# Maximum number of events to return per subscription
+max_limit = 500
+
+# Ping interval in seconds
+ping_interval = 30
+
+# Connection timeout in seconds
+connection_timeout = 60
+
+# Enable NIP-11 (relay information document)
+enable_nip11 = true
+
+# Enable NIP-42 (authentication)
+enable_nip42 = false
+
+# Enable NIP-45 (event count)
+enable_nip45 = true
+
+# Enable NIP-50 (search)
+enable_nip50 = true
+
+[logging]
+# Log level: debug, info, warn, error
+level = "info"
+
+# Log file path (empty for stdout)
+log_file = "/var/log/relay/strfry.log"
+
+# Enable access logging
+enable_access_log = true
+
+[metrics]
+# Enable Prometheus metrics
+enable_prometheus = true
+
+# Prometheus metrics port
+prometheus_port = 9090
+
+[security]
+# Rate limiting: events per second per connection
+rate_limit_events_per_second = 10
+
+# Rate limiting: subscriptions per second per connection
+rate_limit_subscriptions_per_second = 5
+
+# Enable IP-based rate limiting
+enable_ip_rate_limiting = true
+
+# Maximum connections per IP
+max_connections_per_ip = 10
+
+# Blocked pubkeys (comma-separated list)
+blocked_pubkeys = ""
+
+# Blocked IPs (comma-separated list)
+blocked_ips = ""
+
+[storage]
+# Enable compression for stored events
+enable_compression = true
+
+# Compression level (1-9)
+compression_level = 6
+
+# Enable periodic database compaction
+enable_compaction = true
+
+# Compaction interval in seconds
+compaction_interval = 86400  # 24 hours
+
+[backup]
+# Enable automatic backups
+enable_backup = true
+
+# Backup directory
+backup_dir = "/var/lib/relay/backups"
+
+# Backup interval in seconds
+backup_interval = 86400  # 24 hours
+
+# Number of backups to keep
+backup_retention_count = 7

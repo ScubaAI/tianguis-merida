@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Background Circle -->
+  <circle cx="50" cy="50" r="48" fill="#f97316" stroke="#ea580c" stroke-width="2"/>
+  
+  <!-- Corn (Maize) - Symbol of Yucatan -->
+  <g transform="translate(50, 50)">
+    <!-- Corn Cob -->
+    <ellipse cx="0" cy="0" rx="12" ry="20" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"/>
+    
+    <!-- Corn Kernels -->
+    <circle cx="-6" cy="-10" r="2" fill="#f59e0b"/>
+    <circle cx="0" cy="-10" r="2" fill="#f59e0b"/>
+    <circle cx="6" cy="-10" r="2" fill="#f59e0b"/>
+    <circle cx="-6" cy="-5" r="2" fill="#f59e0b"/>
+    <circle cx="0" cy="-5" r="2" fill="#f59e0b"/>
+    <circle cx="6" cy="-5" r="2" fill="#f59e0b"/>
+    <circle cx="-6" cy="0" r="2" fill="#f59e0b"/>
+    <circle cx="0" cy="0" r="2" fill="#f59e0b"/>
+    <circle cx="6" cy="0" r="2" fill="#f59e0b"/>
+    <circle cx="-6" cy="5" r="2" fill="#f59e0b"/>
+    <circle cx="0" cy="5" r="2" fill="#f59e0b"/>
+    <circle cx="6" cy="5" r="2" fill="#f59e0b"/>
+    <circle cx="-6" cy="10" r="2" fill="#f59e0b"/>
+    <circle cx="0" cy="10" r="2" fill="#f59e0b"/>
+    <circle cx="6" cy="10" r="2" fill="#f59e0b"/>
+    
+    <!-- Corn Husk -->
+    <path d="M-12,-15 Q-20,-5 -12,5" fill="none" stroke="#22c55e" stroke-width="2"/>
+    <path d="M12,-15 Q20,-5 12,5" fill="none" stroke="#22c55e" stroke-width="2"/>
+    
+    <!-- Bitcoin Symbol -->
+    <text x="0" y="5" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#171717">₿</text>
+  </g>
+  
+  <!-- Lightning Bolt -->
+  <g transform="translate(75, 25)">
+    <path d="M0,-10 L5,0 L2,0 L8,10 L3,0 L6,0 Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="0.5"/>
+  </g>
+</svg>

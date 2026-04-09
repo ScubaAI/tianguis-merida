@@ -1,0 +1,17 @@
+{
+  "kind": 30402,
+  "created_at": 1700000000,
+  "content": "Descripción del producto o servicio",
+  "tags": [
+    ["d", "unique-listing-id"],
+    ["title", "Nombre del Producto"],
+    ["summary", "Breve descripción del producto"],
+    ["image", "https://ejemplo.com/imagen.jpg"],
+    ["price", "50000"],
+    ["currency", "SAT"],
+    ["location", "Mérida, Yucatán, México"],
+    ["t", "categoria"],
+    ["t", "comida"],
+    ["published_at", "1700000000"]
+  ]
+}

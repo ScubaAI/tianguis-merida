@@ -1,0 +1,132 @@
+version: '3.9'
+
+services:
+  # ============================================
+  # 1. NOSTR RELAY (nostr-rs-relay o strfry)
+  # ============================================
+  relay:
+    build:
+      context: ./core/relay
+      dockerfile: Dockerfile
+    container_name: tianguis-relay
+    restart: unless-stopped
+    ports:
+      - "8080:8080"          # Solo para desarrollo / pruebas. En producción puedes cerrarlo.
+    volumes:
+      - relay-data:/var/lib/relay
+      - ./core/relay/config.toml:/etc/relay/config.toml:ro
+    environment:
+      - RELAY_NAME=Tianguis Bitcoin Mérida
+      - RELAY_DESCRIPTION=Relay soberano del Tianguis Bitcoin Mérida - Economía Circular
+    networks:
+      - tianguis-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+
+  # ============================================
+  # 2. POSTGRES DATABASE
+  # ============================================
+  db:
+    image: postgres:16-alpine
+    container_name: tianguis-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - tianguis-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # 3. LNBITS
+  # ============================================
+  lnbits:
+    build:
+      context: ./core/lnbits
+      dockerfile: Dockerfile
+    container_name: tianguis-lnbits
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - lnbits-data:/app/data
+    networks:
+      - tianguis-network
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # ============================================
+  # 4. CADDY PROXY (Entrada principal - HTTPS)
+  # ============================================
+  proxy:
+    build:
+      context: ./core/proxy
+      dockerfile: Dockerfile
+    container_name: tianguis-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./core/proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    environment:
+      - DOMAIN=${DOMAIN}
+      - ACME_EMAIL=${ACME_EMAIL}
+    networks:
+      - tianguis-network
+    depends_on:
+      - relay
+      - lnbits
+      - frontend
+
+  # ============================================
+  # 5. FRONTEND (Next.js) - Interno, solo accesible vía Caddy
+  # ============================================
+  frontend:
+    build:
+      context: ./frontend/shopstr-fork
+      dockerfile: Dockerfile
+    container_name: tianguis-frontend
+    restart: unless-stopped
+    # NO exponer puerto 3000 al exterior en producción
+    # ports:
+    #   - "3000:3000"
+    env_file:
+      - .env
+    networks:
+      - tianguis-network
+    depends_on:
+      - relay:
+          condition: service_healthy
+      - lnbits:
+          condition: service_healthy
+
+volumes:
+  relay-data:
+  lnbits-data:
+  postgres-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  tianguis-network:
+    driver: bridge
+    name: tianguis-network

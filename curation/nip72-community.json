@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-01T00:00:00.000Z",
+  "description": "Configuración de comunidad NIP-72 para Tianguis Bitcoin Mérida",
+  "community": {
+    "name": "Tianguis Bitcoin Mérida",
+    "description": "Marketplace Bitcoin para Mérida, Yucatán",
+    "pubkey": "npub1abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567",
+    "created_at": 1700000000,
+    "image": "https://tianguis-bitcoin-merida.com/logo.png",
+    "rules": [
+      "Solo productos y servicios legales",
+      "Precios claros y transparentes",
+      "Buen servicio al cliente",
+      "Respeto a otros merchants y compradores",
+      "No spam ni publicidad engañosa"
+    ],
+    "moderators": [
+      "npub1abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567"
+    ],
+    "admins": [
+      "npub1abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567"
+    ]
+  },
+  "settings": {
+    "requireApproval": true,
+    "allowNewMembers": true,
+    "maxMembers": 1000,
+    "autoApproveAfter": 7,
+    "minAccountAge": 30,
+    "minListings": 3
+  }
+}

@@ -1,0 +1,312 @@
+/* =============================================
+   TIANGUIS BITCOIN MÉRIDA - GLOBAL STYLES
+   =============================================
+   Identidad: Bitcoin Orange + Yucatán Green + Mérida Blue
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   CSS VARIABLES (Sincronizado con colors.ts)
+   ============================================= */
+
+:root {
+  /* Brand */
+  --color-brand-primary-500: #f97316;
+  --color-brand-secondary-500: #22c55e;
+  --color-brand-accent-500: #3b82f6;
+
+  /* Neutral */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Backgrounds */
+  --color-bg-default: #ffffff;
+  --color-bg-paper: #fafafa;
+  --color-bg-subtle: #f5f5f5;
+
+  /* Text */
+  --color-text-primary: #171717;
+  --color-text-secondary: #525252;
+  --color-text-tertiary: #737373;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border-light: #e5e5e5;
+  --color-border-main: #d4d4d4;
+  --color-border-dark: #a3a3a3;
+
+  /* Bitcoin & Lightning */
+  --color-bitcoin-orange: #f97316;
+  --color-bitcoin-classic: #f7931a;
+  --color-lightning-yellow: #f7931a;
+
+  /* Spacing & Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============================================
+   BASE STYLES
+   ============================================= */
+
+@layer base {
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[var(--color-bg-default)] text-[var(--color-text-primary)] font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  a {
+    @apply text-[var(--color-brand-primary-500)] hover:text-orange-600 transition-colors duration-200;
+  }
+
+  button,
+  [role="button"] {
+    @apply cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand-primary-500)];
+  }
+}
+
+/* =============================================
+   COMPONENTS
+   ============================================= */
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all active:scale-[0.985];
+  }
+
+  .btn-primary {
+    @apply bg-[var(--color-brand-primary-500)] text-white hover:bg-orange-600 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-[var(--color-brand-secondary-500)] text-white hover:bg-emerald-600;
+  }
+
+  .btn-outline {
+    @apply border-2 border-[var(--color-brand-primary-500)] text-[var(--color-brand-primary-500)] hover:bg-orange-50;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-[var(--color-neutral-100)] text-[var(--color-text-primary)];
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-md overflow-hidden border border-[var(--color-border-light)];
+  }
+
+  .card-hover {
+    @apply hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 border border-[var(--color-border-main)] rounded-xl 
+           focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary-500)] 
+           focus:border-transparent transition-all;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg border border-white/50;
+  }
+}
+
+/* =============================================
+   UTILITIES
+   ============================================= */
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-brand-primary-500)] to-[var(--color-brand-secondary-500)];
+  }
+
+  .text-bitcoin {
+    @apply text-[var(--color-bitcoin-orange)];
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 640px) {
+  h1 {
+    @apply text-3xl;
+  }
+  h2 {
+    @apply text-2xl;
+  }
+  .btn {
+    @apply px-4 py-2 text-sm;
+  }
+}
+
+/* =============================================
+   DARK MODE (Listo para activar)
+   ============================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-default: #0a0a0a;
+    --color-bg-paper: #171717;
+    --color-bg-subtle: #262626;
+    --color-text-primary: #f5f5f5;
+    --color-text-secondary: #d4d4d4;
+    --color-text-tertiary: #a3a3a3;
+    --color-border-light: #404040;
+    --color-border-main: #525252;
+  }
+}
+
+/* =============================================
+   LEAFLET MAP CUSTOM STYLES
+   ============================================= */
+
+.leaflet-container {
+  background: #f8fafc;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  border: none;
+}
+
+.leaflet-popup-tip {
+  background: white;
+}
+
+.custom-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+/* Marker de ubicación del usuario */
+.user-location-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Mejorar controles de Leaflet */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+}
+
+.leaflet-control-zoom a {
+  background: white !important;
+  color: #f97316 !important;
+  border: none !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  margin-bottom: 4px !important;
+}
+
+/* Estilos para popups en mobile */
+@media (max-width: 640px) {
+  .leaflet-popup-content-wrapper {
+    min-width: 260px;
+  }
+}
